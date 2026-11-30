@@ -129,6 +129,9 @@
     <ClCompile Include="AnimationManager.cpp" />
     <ClCompile Include="App.cpp" />
     <ClCompile Include="Bar.cpp" />
+    <ClCompile Include="Button.cpp" />
+    <ClCompile Include="Projectile.cpp" />
+    <ClCompile Include="Text.cpp" />
     <ClCompile Include="Boss.cpp" />
     <ClCompile Include="Camera.cpp" />
     <ClCompile Include="Entity.cpp" />
@@ -156,6 +159,9 @@
     <ClInclude Include="AnimationManager.h" />
     <ClInclude Include="App.h" />
     <ClInclude Include="Bar.h" />
+    <ClInclude Include="Button.h" />
+    <ClInclude Include="Projectile.h" />
+    <ClInclude Include="Text.h" />
     <ClInclude Include="Boss.h" />
     <ClInclude Include="Camera.h" />
     <ClInclude Include="Entity.h" />

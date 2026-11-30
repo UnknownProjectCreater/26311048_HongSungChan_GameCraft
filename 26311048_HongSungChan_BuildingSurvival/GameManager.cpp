@@ -9,13 +9,54 @@ GameManager::~GameManager()
 
 int GameManager::Update(float deltaTime)
 {
-	for (const auto& object : m_sceneObjects)
-		object->Update(deltaTime);
+	// Index loops: an Update may create objects (e.g. Player firing a Projectile),
+	// and push_back would invalidate range-for iterators
+	for (size_t i = 0; i < m_sceneObjects.size(); i++)
+		m_sceneObjects[i]->Update(deltaTime);
 
-	for (const auto& object : m_persistentObjects)
-		object->Update(deltaTime);
+	for (size_t i = 0; i < m_persistentObjects.size(); i++)
+		m_persistentObjects[i]->Update(deltaTime);
+
+	CheckCollision();
+
+	RemovePendingObjects(m_sceneObjects);
+	RemovePendingObjects(m_persistentObjects);
 
 	return 0;
+}
+
+void GameManager::RemovePendingObjects(std::vector<std::unique_ptr<GameObject>>& objects)
+{
+	std::vector<GameObject*> removed;
+	for (const auto& object : objects)
+	{
+		if (object->IsPendingDelete())
+			removed.push_back(object.get());
+	}
+
+	if (removed.empty())
+		return;
+
+	// Drop the pointers from every collider map so no one keeps a dangling GameObject*
+	auto forget = [&removed](std::vector<std::unique_ptr<GameObject>>& list)
+	{
+		for (const auto& object : list)
+		{
+			for (GameObject* dead : removed)
+			{
+				object->m_currentColliders.erase(dead);
+				object->m_previousColliders.erase(dead);
+			}
+		}
+	};
+	forget(m_sceneObjects);
+	forget(m_persistentObjects);
+
+	for (GameObject* dead : removed)
+		dead->Destroy();
+
+	objects.erase(std::remove_if(objects.begin(), objects.end(),
+		[](const std::unique_ptr<GameObject>& object) { return object->IsPendingDelete(); }), objects.end());
 }
 
 int GameManager::Render(Camera& camera)

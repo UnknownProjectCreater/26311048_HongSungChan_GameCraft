@@ -16,5 +16,5 @@ public:
 	int Init();
 	int Update();
 
-	double GetDeltaTime() const { return deltaTime; };
+	double GetDeltaTime() const { return m_deltaTime; };
 };

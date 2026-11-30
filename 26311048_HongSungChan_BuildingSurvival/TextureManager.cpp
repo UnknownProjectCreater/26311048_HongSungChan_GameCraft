@@ -16,6 +16,12 @@ int TextureManager::Init()
 		 return -1;
 	 if (0 > AddTexture("Player_Walk", "Resource/Character/Player/Walk.png"))
 		 return -1;
+	 if (0 > AddTexture("Player_Shoot", "Resource/Character/Player/Shoot.png"))
+		 return -1;
+
+	 //Projectile
+	 if (0 > AddTexture("Player_Bullet", "Resource/Character/Player/Bullet.png"))
+		 return -1;
 
 	 //Zombie Animation
 	 if (0 > AddTexture("Zombie_Idle", "Resource/Character/Zombie/Idle.png"))
@@ -29,6 +35,18 @@ int TextureManager::Init()
 	 if (0 > AddTexture("Tile_Floor", "Resource/Sprites/Tiles/tile_0246.png"))
 		 return -1;
 	 if (0 > AddTexture("Tile_FloorCracked", "Resource/Sprites/Tiles/tile_0072.png"))
+		 return -1;
+
+	 //UI
+	 if (0 > AddTexture("UI_BarBackground", "Resource/Sprites/UI/Bar_Background.png"))
+		 return -1;
+	 if (0 > AddTexture("UI_BarFill_Player", "Resource/Sprites/UI/Bar_Fill_Player.png"))
+		 return -1;
+	 if (0 > AddTexture("UI_BarFill_Monster", "Resource/Sprites/UI/Bar_Fill_Monster.png"))
+		 return -1;
+	 if (0 > AddTexture("UI_GameTitle", "Resource/Sprites/UI/Game_Title.png"))
+		 return -1;
+	 if (0 > AddTexture("UI_GameStart", "Resource/Sprites/UI/Text_Game_Start.png"))
 		 return -1;
 
 	return 0;

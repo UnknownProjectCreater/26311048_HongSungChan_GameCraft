@@ -15,6 +15,9 @@ int Zombie::Init(const std::string& key)
 			return -1;
 	}
 
+	if (0 > CreateHPBar("UI_BarFill_Monster"))
+		return -1;
+
 	return 0;
 }
 

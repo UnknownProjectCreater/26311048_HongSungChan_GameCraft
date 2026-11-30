@@ -21,7 +21,6 @@ private:
 
 	int m_footstepSound;
 
-	// Indices into TileManager::m_tiles. nextTile == nowTile means standing still
 	int nowTile = 0;
 	int nextTile = 0;
 	int direction[2] = { 0, 0 };
@@ -37,6 +36,8 @@ public:
 	int Update(float deltaTime) override;
 
 	void ChangeState(State state);
+
+	bool Shoot();
 
 	void SetStartTile(int tile);
 	void SetDirection(int x, int y) { direction[0] = x; direction[1] = y; };

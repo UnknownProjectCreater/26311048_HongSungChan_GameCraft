@@ -18,18 +18,16 @@ private:
 	VEC2 m_padding = { 0.0f, 0.0f };
 
 	// Values calculated in UpdateFillArea()
-	VEC2 m_fillAreaPosition = { 0.0f, 0.0f };
+	// The offset is relative to the Bar position, so moving the Bar keeps the Fill Area in place
+	VEC2 m_fillAreaOffset = { 0.0f, 0.0f };
 	VEC2 m_fillAreaScaling = { 0.0f, 0.0f };
 
 	void UpdateFillArea();
 
-protected:
-	void OnLayoutChanged() override { UpdateFillArea(); };
-
 public:
 	Bar() : UI(UIType::Bar) {}
 
-	int Render() override;
+	int Render(Camera& camera) override;
 
 	void SetFillAreaTexture(const std::string& key);
 	int GetFillAreaTexture() const { return m_fillAreaImage.m_texture; };

@@ -9,12 +9,12 @@ Time::Time()
 
 	QueryPerformanceCounter((LARGE_INTEGER*)&lastTime);
 
-	timeScale = 1.0 / (double)periodFrequency.QuadPart;
+	m_timeScale = 1.0 / (double)periodFrequency.QuadPart;
 }
 
 int Time::Init()
 {
-	deltaTime = {};
+	m_deltaTime = {};
 
 	return 0;
 }
@@ -23,7 +23,7 @@ int Time::Update()
 {
 	QueryPerformanceCounter((LARGE_INTEGER*)&currentTime);
 
-	deltaTime = (double)(currentTime.QuadPart - lastTime.QuadPart) * timeScale;
+	m_deltaTime = (double)(currentTime.QuadPart - lastTime.QuadPart) * m_timeScale;
 
 	lastTime = currentTime;
 

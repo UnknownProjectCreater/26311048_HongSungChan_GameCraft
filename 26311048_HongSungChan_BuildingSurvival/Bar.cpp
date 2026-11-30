@@ -24,8 +24,8 @@ void Bar::SetSize(const VEC2& size)
 	if (0 > m_backGroundImage.m_texture)
 		return;
 
-	const float texWidth = static_cast<float>(g2_TextureWidth(m_backGroundImage.m_texture));
-	const float texHeight = static_cast<float>(g2_TextureHeight(m_backGroundImage.m_texture));
+	const float texWidth = g2_TextureWidth(m_backGroundImage.m_texture);
+	const float texHeight = g2_TextureHeight(m_backGroundImage.m_texture);
 	if (texWidth <= 0.0f || texHeight <= 0.0f)
 		return;
 
@@ -47,8 +47,8 @@ void Bar::UpdateFillArea()
 	if (0 > m_fillAreaImage.m_texture || 0 > m_backGroundImage.m_texture)
 		return;
 
-	const float fillTexWidth = static_cast<float>(g2_TextureWidth(m_fillAreaImage.m_texture));
-	const float fillTexHeight = static_cast<float>(g2_TextureHeight(m_fillAreaImage.m_texture));
+	const float fillTexWidth = g2_TextureWidth(m_fillAreaImage.m_texture);
+	const float fillTexHeight = g2_TextureHeight(m_fillAreaImage.m_texture);
 	if (fillTexWidth <= 0.0f || fillTexHeight <= 0.0f)
 		return;
 
@@ -63,24 +63,27 @@ void Bar::UpdateFillArea()
 
 	// Position: keep the left edge pinned to the Background's inner left edge,
 	// so the bar shrinks toward the left and grows to the right
-	m_fillAreaPosition = VEC2(m_position.x + m_padding.x, m_position.y + m_padding.y);
+	m_fillAreaOffset = m_padding;
 }
 
-int Bar::Render()
+int Bar::Render(Camera& camera)
 {
 	if (!m_isActive)
 		return 0;
 
+	const VEC2 screen = GetScreenPosition(camera);
+
 	if (0 <= m_backGroundImage.m_texture)
 	{
 		RECT frame{ 0, 0, g2_TextureWidth(m_backGroundImage.m_texture), g2_TextureHeight(m_backGroundImage.m_texture) };
-		g2_Draw2D(m_backGroundImage.m_texture, &frame, &m_position, &m_backGroundImage.m_scaling);
+		g2_Draw2D(m_backGroundImage.m_texture, &frame, &screen, &m_backGroundImage.m_scaling);
 	}
 
 	if (0 <= m_fillAreaImage.m_texture && m_fillAmount > 0.0f)
 	{
 		RECT frame{ 0, 0, g2_TextureWidth(m_fillAreaImage.m_texture), g2_TextureHeight(m_fillAreaImage.m_texture) };
-		g2_Draw2D(m_fillAreaImage.m_texture, &frame, &m_fillAreaPosition, &m_fillAreaScaling);
+		VEC2 fillScreen(screen.x + m_fillAreaOffset.x, screen.y + m_fillAreaOffset.y);
+		g2_Draw2D(m_fillAreaImage.m_texture, &frame, &fillScreen, &m_fillAreaScaling);
 	}
 
 	return 0;

@@ -17,7 +17,6 @@ enum class TileType
 class Tile : public GameObject
 {
 public:
-	// Position inside TileManager::m_tiles, not a world position
 	struct arrayPos
 	{
 		int x;

@@ -58,11 +58,13 @@ class GameObject
 protected:
 	VEC2 m_position;
 	Collider m_collider;
+	VEC2 m_colliderOffset = { 0.0f, 0.0f };	// Collider top-left relative to m_position
 
 	Tag m_tag;
 	Layer m_layer;
 	bool m_isActive;
 	bool m_isTrigger;
+	bool m_isPendingDelete = false;
 
 public:
 	virtual ~GameObject() = default;
@@ -78,6 +80,11 @@ public:
 	virtual int Render(Camera& camera) = 0;
 	virtual int Destroy();
 
+	// Deleting inside Update/collision would invalidate the object list,
+	// so mark it here and GameManager removes it at the end of the frame
+	void MarkForDelete() { m_isPendingDelete = true; m_isActive = false; };
+	bool IsPendingDelete() const { return m_isPendingDelete; };
+
 	virtual void OnCollisionEnter(const CollisionInfo& info) {};
 	virtual void OnCollisionStay(const CollisionInfo& info) {};
 	virtual void OnCollisionExit(const CollisionInfo& info) {};
@@ -90,10 +97,13 @@ public:
 
 	bool IsColliding() const { return !m_currentColliders.empty(); };
 
-	float GetLeft() const { return m_position.x; };
-	float GetRight() const { return m_position.x + m_collider.x; };
-	float GetTop() const { return m_position.y; };
-	float GetBottom() const { return m_position.y + m_collider.y; };
+	float GetLeft() const { return m_position.x + m_colliderOffset.x; };
+	float GetRight() const { return GetLeft() + m_collider.x; };
+	float GetTop() const { return m_position.y + m_colliderOffset.y; };
+	float GetBottom() const { return GetTop() + m_collider.y; };
+
+	VEC2 GetColliderOffset() const { return m_colliderOffset; };
+	void SetColliderOffset(const VEC2& offset) { m_colliderOffset = offset; };
 
 	VEC2 GetPosition() const { return m_position; };
 	void SetPosition(const VEC2& pos) { m_position = pos; };

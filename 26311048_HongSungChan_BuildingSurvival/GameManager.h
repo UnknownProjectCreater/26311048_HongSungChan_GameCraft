@@ -13,6 +13,7 @@ private:
 	std::unordered_map<Layer, std::vector<Layer>> m_collisionMatrix;
 
 	void DestroyObjects(std::vector<std::unique_ptr<GameObject>>& objects);
+	void RemovePendingObjects(std::vector<std::unique_ptr<GameObject>>& objects);
 
 	template<typename T>
 	T* CreateObject(std::vector<std::unique_ptr<GameObject>>& objects)

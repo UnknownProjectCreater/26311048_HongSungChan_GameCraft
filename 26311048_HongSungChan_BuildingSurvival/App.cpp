@@ -144,24 +144,28 @@ int App::Update(float deltaTime)
 	if (0 > m_pGameInput->Update())
 		return -1;
 
-	if (0 > m_pCurrentScene->Update(deltaTime))
+	// Game UI Update (Button hit tests use the mouse state from GameInput)
+	if (0 > m_pUIManager->Update(deltaTime))
 		return -1;
 
-	// Game UI Update
-	// GameObject Update
+	// Scene + GameObject Update
+	if (0 > m_pCurrentScene->Update(deltaTime))
+		return -1;
 
 	return 0;
 }
 
 int App::Render(Camera& camera)
 {
-	// About Scene
-	// GameObject Render
-	// Game UI Render
+	// Scene + GameObject Render
 	if (0 > m_pCurrentScene->Render(camera))
 	{
 		return -1;
 	}
+
+	// Game UI Render, drawn on top of the world
+	if (0 > m_pUIManager->Render(camera))
+		return -1;
 
 	return 0;
 }

@@ -101,4 +101,7 @@ void ScenePlay::UpdatePlayerInput()
 		m_player->SetDirection(1, 0);
 	else
 		m_player->SetDirection(0, 0);
+
+	if (GetGameInput()->GetKeyState(VK_SPACE) == EINPUT_DOWN)
+		m_player->Shoot();
 }
