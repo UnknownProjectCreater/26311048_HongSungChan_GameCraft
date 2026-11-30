@@ -9,8 +9,6 @@ GameManager::~GameManager()
 
 int GameManager::Update(float deltaTime)
 {
-	// Index loops: an Update may create objects (e.g. Player firing a Projectile),
-	// and push_back would invalidate range-for iterators
 	for (size_t i = 0; i < m_sceneObjects.size(); i++)
 		m_sceneObjects[i]->Update(deltaTime);
 

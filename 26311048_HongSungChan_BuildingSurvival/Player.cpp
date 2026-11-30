@@ -112,7 +112,6 @@ bool Player::Shoot()
 	m_image.m_texture = GetTextureManager()->GetTexture("Player_Shoot").m_texture;
 	m_animator.Play(GetClipKey("Shoot"));
 
-	// Muzzle = sprite center + facing direction x MUZZLE_DISTANCE (sprite pixels x scaling)
 	const VEC2 scaling = GetScaling();
 	const VEC2 center(m_position.x + FRAME_SIZE * scaling.x / 2.0f, m_position.y + FRAME_SIZE * scaling.y / 2.0f);
 	const VEC2 dir = DirToVector(GetEntityDir());

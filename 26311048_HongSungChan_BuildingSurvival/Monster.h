@@ -20,11 +20,20 @@ private:
 	const Player* m_target = nullptr;
 	FindPath m_findPath;
 
+	bool m_isDead = false;
+
 	void UpdatePath(float deltaTime);
 	void UpdateTileMove(float deltaTime);
 	VEC2 GetStandPosition(int tile) const;
 
+	void Die();
+
+protected:
+	virtual void OnDeath() {};
+
 public:
+	bool IsDead() const { return m_isDead; };
+
 	int Update(float deltaTime) override;
 
 	void SetStartTile(int tile);

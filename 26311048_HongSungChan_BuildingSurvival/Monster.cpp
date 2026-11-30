@@ -3,17 +3,45 @@
 #include "Player.h"
 #include "TileManager.h"
 
-static const float MONSTER_SPEED = 200.0f;
+static const float MONSTER_SPEED = 100.0f;
 static const float FRAME_SIZE = 32.0f;
 
 int Monster::Update(float deltaTime)
 {
+	if (!m_isDead && GetHP() <= 0.0f)
+		Die();
+
+	if (m_isDead)
+	{
+		Entity::Update(deltaTime);
+
+		if (m_animator.IsFinished())
+			MarkForDelete();
+
+		return 1;
+	}
+
 	UpdatePath(deltaTime);
 	UpdateTileMove(deltaTime);
 
 	Entity::Update(deltaTime);
 
 	return 1;
+}
+
+void Monster::Die()
+{
+	m_isDead = true;
+
+	SetHP(0.0f);
+	SetVelocity(VEC2(0.0f, 0.0f));
+
+	SetActive(false);
+
+	if (m_hpBar)
+		m_hpBar->SetActive(false);
+
+	OnDeath();
 }
 
 void Monster::SetStartTile(int tile)

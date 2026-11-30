@@ -21,6 +21,7 @@ private:
 
 protected:
 	int UpdateState(float deltaTime) override;
+	void OnDeath() override;
 
 public:
 	int Init(const std::string& key) override;
