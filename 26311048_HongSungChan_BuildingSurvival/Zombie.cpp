@@ -13,6 +13,9 @@ int Zombie::Init(const std::string& key)
 			return -1;
 		if (0 > m_animator.Add("Run" + suffix, GetAnimationManager()->LoadClip("Zombie_Walk" + suffix, 32, 32, 4, 0.1f, true, row)))
 			return -1;
+		// Death.png: 7 frames + 1 label column (not drawn), played once
+		if (0 > m_animator.Add("Death" + suffix, GetAnimationManager()->LoadClip("Zombie_Death" + suffix, 32, 32, 7, 0.1f, false, row)))
+			return -1;
 	}
 
 	if (0 > CreateHPBar("UI_BarFill_Monster"))
@@ -56,9 +59,17 @@ int Zombie::UpdateState(float deltaTime)
 			UpdateMoveState();
 		break;
 	case State::Death:
-		m_animator.Play("Death");
+		m_animator.Play(GetClipKey("Death"));
 		break;
 	}
 
 	return 0;
+}
+
+void Zombie::OnDeath()
+{
+	ChangeState(State::Death);
+
+	m_image.m_texture = GetTextureManager()->GetTexture("Zombie_Death").m_texture;
+	m_animator.Play(GetClipKey("Death"));
 }

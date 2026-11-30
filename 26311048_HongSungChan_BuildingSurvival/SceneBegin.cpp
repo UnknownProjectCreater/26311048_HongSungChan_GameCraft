@@ -33,7 +33,6 @@ int SceneBegin::Init()
 	const float screenWidth = static_cast<float>(g2_GetScnW());
 	const float screenHeight = static_cast<float>(g2_GetScnH());
 
-	// Title: centered on the screen, moved down by 20
 	m_titleImage = GetTextureManager()->GetTexture("UI_GameTitle");
 	if (0 > m_titleImage.m_texture)
 		return -1;
@@ -44,13 +43,12 @@ int SceneBegin::Init()
 	m_titlePosition = VEC2((screenWidth - titleWidth) / 2.0f,
 						   (screenHeight - titleHeight) / 2.0f + TITLE_OFFSET_Y - TITLE_MOVE_UP);
 
-	// Start button: centered horizontally, below the title
 	m_startButton = std::make_shared<Button>("UI_GameStart");
 	if (0 > m_startButton->GetTexture())
 		return -1;
 
 	m_startButton->SetScaling(START_BUTTON_SCALE);
-	m_startButton->SetHitAreaFromImage();	// Refit the hit area to the scaled image
+	m_startButton->SetHitAreaFromImage();
 
 	m_startButton->SetPosition(VEC2((screenWidth - m_startButton->GetHitWidth()) / 2.0f,
 									m_titlePosition.y + titleHeight + START_BUTTON_GAP));
@@ -71,7 +69,6 @@ void SceneBegin::Destroy()
 	g2_SoundStop(m_currentBGM);
 	g2_SetClearColor(m_prevClearColor);
 
-	// Releasing the only owner removes the button from UIManager
 	m_startButton.reset();
 }
 
